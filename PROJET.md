@@ -120,7 +120,13 @@ déjà tranchée ci-dessous ne doit être reposée.
 - 2026-12-12 — Tâche 2 terminée : design system vérifié sur disque et
   committé (`301476e`, `docs/design-system.md` + `src/styles/*.css`).
 - 2026-12-12 — Réparation modèle de `ui-ux-designer` (voir décision 14).
-- En cours — Tâche 3 : photos. Repérage fait (63 candidats Pexels indexés
-  dans `candidates.json` temporaire, Unsplash bloqué par anti-bot,
-  Wikimedia écarté car sacs de marque) ; sélection visuelle et dépôt des
-  9 fichiers en cours sur session fraîche.
+- 2026-12-12 — Tâche 3 terminée : 9 photos Pexels dans `public/photos/`
+  (hero 2400×1800 intact, 8 produits 2000×1500 en 4:3 ; méthode v7 :
+  recadrage serré sur le sujet + bandes latérales de fond réel mesuré au
+  bord, aucun sujet dupliqué — vérifié visuellement par Mythos sur planche
+  contact ; légers raccords de teinte en zoom sur produit-06 à 08).
+  Crédits vérifiés fichier par fichier dans `candidates.json` : MiM Fathi
+  ×1 (hero), Muneeb Malhotra ×6, Valentin Ivantsov ×2, Pexels License.
+  Unsplash bloqué par anti-bot, Wikimedia écarté (sacs de marque).
+- En cours — Tâche 4 : registre `docs/photos-licences.md`
+  (`architecture-design/ui-ux-designer`, repli décision 12).
