@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/state-schema.json",
+  "project_name": "boutique-sacs",
+  "mode": "MVP",
+  "jurisdiction": "Sénégal",
+  "legal_gate_level": 0,
+  "current_order": 1,
+  "status": "waiting_human_approval",
+  "file_ownership": {
+    "PROJET.md": "mythos",
+    "STATE.json": "mythos",
+    "docs/design-doc.md": "strategie-produit"
+  },
+  "checklist_17": {
+    "1": {"status": "pending", "proof": null},
+    "2": {"status": "pending", "proof": null},
+    "3": {"status": "pending", "proof": null},
+    "4": {"status": "pending", "proof": null},
+    "5": {"status": "pending", "proof": null},
+    "6": {"status": "pending", "proof": null},
+    "7": {"status": "pending", "proof": null},
+    "8": {"status": "pending", "proof": null},
+    "9": {"status": "pending", "proof": null},
+    "10": {"status": "pending", "proof": null},
+    "11": {"status": "pending", "proof": null},
+    "12": {"status": "pending", "proof": null},
+    "13": {"status": "pending", "proof": null},
+    "14": {"status": "pending", "proof": null},
+    "15": {"status": "pending", "proof": null},
+    "16": {"status": "pending", "proof": null},
+    "17": {"status": "pending", "proof": null}
+  },
+  "pending_approvals": [
+    "Approbation humaine du design doc Ordre 1 avant tout code",
+    "Création du dépôt GitHub privé boutique-sacs (accord explicite requis)"
+  ]
+}
