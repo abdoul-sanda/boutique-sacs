@@ -73,6 +73,12 @@ déjà tranchée ci-dessous ne doit être reposée.
     démonstration assumées, jamais présentées comme des prix réels confirmés.
 11. Ton visuel retenu : **haut de gamme**. L'identité (logo) sera créée après
     le plan, via `architecture-design/logo-designer`, dans cette direction.
+12. Plan Ordre 2 (`docs/plan.md`, 7 tâches) vérifié le 2026-12-12. L'exception
+    `tech-writer` pour la tâche 4 (registre photos) est refusée : hors
+    périmètre MVP (bâtiments 01 allégé, 02, 03, 05). Le repli du plan
+    s'applique : `architecture-design/ui-ux-designer` tiendra le registre
+    licence/crédits. La gamme n'est pas précisée : 8 modèles démo génériques
+    et prix démo étiquetés, modifiables avant les tâches 3 et 5 sur demande.
 
 ## Jalons
 
@@ -84,4 +90,7 @@ déjà tranchée ci-dessous ne doit être reposée.
 - 2026-12-12 — Approbation humaine : approche A telle quelle, nom
   `boutique-sacs` conservé, prix indicatifs démo autorisés, ton haut de gamme,
   dépôt GitHub privé autorisé puis créé et poussé (`e385b87` sur `main`).
-- En cours — Ordre 2 : plan détaillé (`writing-plans`), puis identité.
+- 2026-12-12 — Ordre 2 : plan `docs/plan.md` produit et vérifié (7 tâches,
+  stack Vite + React + TypeScript, build statique).
+- En cours — Tâche 1 du plan : identité haut de gamme (`brand/`), déléguée à
+  `architecture-design`.

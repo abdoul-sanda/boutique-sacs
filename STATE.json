@@ -11,7 +11,8 @@
     "STATE.json": "mythos",
     "docs/design-doc.md": "strategie-produit",
     "docs/plan.md": "strategie-produit",
-    "brand/": "architecture-design/logo-designer"
+    "brand/": "architecture-design/logo-designer",
+    "docs/photos-licences.md": "architecture-design/ui-ux-designer"
   },
   "checklist_17": {
     "1": {"status": "pending", "proof": null},
