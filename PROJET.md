@@ -128,5 +128,7 @@ déjà tranchée ci-dessous ne doit être reposée.
   Crédits vérifiés fichier par fichier dans `candidates.json` : MiM Fathi
   ×1 (hero), Muneeb Malhotra ×6, Valentin Ivantsov ×2, Pexels License.
   Unsplash bloqué par anti-bot, Wikimedia écarté (sacs de marque).
-- En cours — Tâche 4 : registre `docs/photos-licences.md`
-  (`architecture-design/ui-ux-designer`, repli décision 12).
+- 2026-12-12 — Tâche 4 terminée : registre `docs/photos-licences.md`
+  vérifié sur disque (9 lignes, URLs sources complètes, auteurs et crédits
+  concordants avec `candidates.json`, comptage `public/photos/` = 9).
+- En cours — Tâche 5 : frontend du site (`developpement/frontend-web`).
