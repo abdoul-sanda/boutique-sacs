@@ -109,8 +109,22 @@ déjà tranchée ci-dessous ne doit être reposée.
     build relancé vert (`tsc -b && vite build`, 30 modules), aperçu HTTP 200
     contrôlé puis arrêté, éléments exigés présents (bandeau démo, prix
     démo, panier simulé, page 404, crédits footer, 8 produits
-    `produit-01`..`08`). Node v24.22.3, npm 11.19.1. Extension du pin
-    DeepSeek aux agents des tâches 6 et 7 : décision utilisateur en attente.
+    `produit-01`..`08`). Node v24.22.3, npm 11.19.1. Extension du pin :
+    approuvée par l'utilisateur et appliquée (décision 16). Rapport complet
+    de la tâche 5 reçu ensuite (parcours Playwright rejoué par l'agent,
+    0 erreur console ; viewport 768 px laissé à la tâche 7).
+16. Correctif `tool_choice` généralisé (2026-12-12, approuvé par
+    l'utilisateur) : pin `model: opencode/deepseek-v4.1-flash-free` inséré
+    après la ligne `steps:` dans les 83 fichiers agents des neuf bâtiments
+    Mythos (82 nouveaux + `ui-ux-designer` déjà épinglé), sauvegarde
+    préalable dans `AppData\Local\Temp\opencode\agents-backup-20261212\`
+    (83 fichiers, restauration possible). Vérifié par Mythos : exactement
+    un pin par fichier, frontmatters intacts. Cause racine : le modèle par
+    défaut (Muse Ember free) rejette les valeurs `tool_choice` forcées
+    qu'OpenCode envoie à certaines étapes des sous-agents (19 erreurs au
+    log) ; DeepSeek les accepte. Agents hors Mythos (Sanda, Build,
+    Corneille…) inchangés. Preuve attendue : tâche 6 sans erreur
+    `tool_choice`.
 
 ## Jalons
 
