@@ -1,0 +1,38 @@
+CONTROLE C1
+Commande: motifs sk_live|pk_live|api_key|secret_key|paystack|stripe sur src/, index.html, package.json
+Sortie: aucune correspondance (aucun fichier ni ligne)
+Verdict: PASS
+
+CONTROLE C2
+Commande: motif https?:// sur src/
+Sortie: aucune correspondance (aucun fichier ni ligne)
+Verdict: PASS
+
+CONTROLE C3
+Commande: motifs réseau (http://, https://) sur dist/ (index.html, assets/*.js, assets/*.css, favicon.svg)
+Sortie: motifs namespace déclarés uniquement : xmlns="http://www.w3.org/2000/svg" (favicon.svg), chaîne "https://react.dev/errors/" (message interne React), createElementNS("http://www.w3.org/2000/svg"), setAttributeNS("http://www.w3.org/1999/xlink") ; aucune URL externe chargée
+Verdict: PASS
+
+CONTROLE C4
+Commande: mots-clés de credential (api_key, secret, token, password, clé privée) sur dist/assets/index-*.js, index.html, package.json, package-lock.json, STATE.json, .gitignore
+Sortie: aucune correspondance réelle — api_key, secret, token, clé privée absents de dist/assets/index-*.js, index.html, package.json, package-lock.json, STATE.json, .gitignore ; 2 occurrences de « password » dans dist/assets/index-Bzk9XyEh.js, dans le code React interne (types d'input HTML), pas une clé de credential ; « token » dans tokens.css/tokens.json design tokens (hors périmètre) ; mentions « Aucun secret… » dans PROJET.md:55,66 et README.md:32 (hors périmètre)
+Verdict: PASS
+
+CONTROLE C5a
+Commande: motifs fetch(, XMLHttpRequest, <form, dangerouslySetInnerHTML, document.cookie, localStorage
+Sortie: aucune correspondance (aucun fichier ni ligne)
+Verdict: PASS
+
+CONTROLE C5b
+Commande: motifs login, signup, register
+Sortie: aucune correspondance (aucun fichier ni ligne)
+Verdict: PASS
+
+CONTROLE C6
+Commande: inspection des routes hash de src/App.tsx (HASH_VUES, vueDepuisHash, Page404)
+Sortie: routes présentes : #accueil, #catalogue, #panier, #apropos, #mentions, #credits, #contenu ; "" et #contenu → accueil ; hash inconnu → "404" ; Page404 importé et rendu
+Verdict: PASS
+
+SOCLE
+Item 15 : provisoire — à confirmer via developpement (item 15) et devops-infra/cicd (item 15)
+Item 17 : confirmé via secret-scan (devsecops) sur repo, bundle, logs et variables ; la recherche des mots-clés de credential (api_key, secret, token, password, clé privée) sur dist/assets/index-*.js, index.html, package.json, package-lock.json, STATE.json, .gitignore donne aucune correspondance réelle ; coordonné avec devops-infra/cicd

@@ -125,6 +125,30 @@ déjà tranchée ci-dessous ne doit être reposée.
     log) ; DeepSeek les accepte. Agents hors Mythos (Sanda, Build,
     Corneille…) inchangés. Preuve attendue : tâche 6 sans erreur
     `tool_choice`.
+17. Quotas gratuits épuisés, branche qualité réépinglée (2026-12-12) :
+    `deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`,
+    `flint-v1.1-free` et `hy4-flash-free` épuisés (journal OpenCode et
+    sondes minimales). La branche `qualite-securite` (lead +
+    `devsecops`, `code-reviewer`, `qa-automation` = 4 fichiers) est
+    réépinglée sur `opencode/subq-savant-1.4-free` après sonde lecture
+    réussie ; `architecture-design/video-preview` réépinglé de même
+    avant l'Ordre 6. Les autres agents Mythos restent sur DeepSeek,
+    quota mort constaté : à réépingler au besoin avant tout usage.
+    Mythos ne peut pas appeler un spécialiste en direct (permission
+    `subagent` : neuf leads + `video-preview` uniquement).
+18. Tâche 7 terminée (2026-12-12) : contrôles C1–C6 PASS dans
+    `Livrables-Démos/proofs-securite.txt` (C4 confirmée par le lead
+    après épuisement d'étapes de `devsecops`), preuves de contenu PASS,
+    12 captures dans `Livrables-Démos/captures/` vérifiées sur disque
+    par Mythos (dont `accueil-1440.png` relu visuellement), panier plein
+    vérifié dans le DOM (« Modèle démo 1 », 45 000 F CFA démo). Réserves
+    consignées : item 15 provisoire selon le lead (confirmation
+    `developpement`/`devops-infra/cicd` à faire avant tout passage en
+    STANDARD) ; captures en viewport, non pleine page ; fiche produit
+    sans URL directe (`#modele-demo-1` → 404, accès par clic catalogue) ;
+    panier simulé non persistant ; les trois spécialistes qualité sont
+    morts d'étapes à chaque manche, le lead a produit lui-même (repli
+    prévu au brief).
 
 ## Jalons
 
@@ -163,5 +187,8 @@ déjà tranchée ci-dessous ne doit être reposée.
   Première session T6 crue annulée puis complétée avec écart (son brief
   interdisait `docs/`) ; relance unique complète, sans `tool_choice` grâce
   au correctif global (décision 16).
-- En cours — Tâche 7 : vérification légère + socle MVP + `Livrables-Démos/`
-  (`qualite-securite`), sur le serveur T6 réutilisé ou relancé.
+- 2026-12-12 — Tâche 7 terminée : `Livrables-Démos/` complet sur disque
+  (`proofs-securite.txt`, `proofs-contenu.txt`, `verification-mvp.md`,
+  `README-livrable.md`, 12 captures PNG), vérifié par Mythos
+  (voir décision 18). Ordre 6 (vidéos via `architecture-design/video-preview`,
+  cible visuelle réelle disponible) : lot suivant.

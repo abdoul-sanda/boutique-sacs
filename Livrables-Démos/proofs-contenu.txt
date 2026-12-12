@@ -1,0 +1,41 @@
+PREUVE 1 : title/meta uniques par vue via metaPourPage (src/App.tsx, metaPourPage)
+- accueil : titre "Boutique-sacs — Site vitrine de démonstration"
+- catalogue : "Catalogue démo — Boutique-sacs"
+- produit : "<nom> — Fiche démo | Boutique-sacs"
+- panier : "Panier simulé — Boutique-sacs"
+- apropos : "À propos (démo) — Boutique-sacs"
+- mentions : "Mentions légales (démo) — Boutique-sacs"
+- credits : "Crédits photos — Boutique-sacs"
+- 404 : "Page introuvable (404) — Boutique-sacs"
+- index.html contient un titre/meta de repli (identique à accueil) avant le premier rendu React.
+Verdict: PASS
+
+PREUVE 2 : alt des 9 images
+- Hero (src/App.tsx) : "Photo libre illustrative d'un sac porté main posé sur une table claire (visuel de démonstration, pas un produit réel de la boutique)"
+- 8 produits (src/data/products.ts, via ProductCard/ProductSheet) : "Photo libre du <nom minuscule> (<catégorie minuscule>) : <description>"
+- Logo (src/components/Header.tsx) : alt="" et aria-hidden="true" (hors des 9 photos)
+Verdict: PASS (9 images avec alt, logo non compté)
+
+PREUVE 3 : étiquettes démo
+- Bandeau démo (src/components/Header.tsx) : "Site de démonstration : aucun achat réel n'est possible sur cette page."
+- Badge « Démo » (src/components/DemoBadge.tsx)
+- Prix démo : "Prix démo indicatif" (DemoBadge, CartPanel)
+- Panier simulé sans paiement : "Panier simulé : aucune commande ne sera envoyée." (CartPanel)
+- Aucun motif checkout|payer|commander|sk_live|stripe dans src (vérifié).
+Verdict: PASS
+
+PREUVE 4 : concordance des 9 crédits du pied de page avec docs/photos-licences.md
+- hero-boutique : MiM Fathi ×1
+- produit-01 à produit-06 : Muneeb Malhotra ×6 (2 par modèle, soit 6 entrées)
+- produit-07, produit-08 : Valentin Ivantsov ×2
+- Pied de page (src/components/Footer.tsx) liste les mêmes 9 entrées.
+Verdict: PASS
+
+PREUVE 5 : zones « À compléter »
+- MentionsPage : trois zones "À compléter :" sous Éditeur du site, CGU, politique de confidentialité
+- AproposPage : "Zone de contact à compléter avant toute mise en production réelle."
+Verdict: PASS
+
+PREUVE 6 : placeholders sociaux
+- 3 liens (Instagram, Facebook, TikTok) avec href="#" et aria-labels « (démo, placeholder : aucun compte réel) »
+Verdict: PASS
