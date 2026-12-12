@@ -60,10 +60,19 @@ déjà tranchée ci-dessous ne doit être reposée.
    d'équipe, de locaux ou de produits réels présentée comme réelle.
 5. Logo à créer après approbation uniquement ; le checkpoint concepts du skill
    `logo-design` est fusionné avec l'approbation du design doc.
-6. Dépôt GitHub privé : création seulement après accord explicite de
-   l'utilisateur (notification Windows + outil `question`), puis
-   `gh repo create boutique-sacs --private` et remote `origin`. En attente.
+6. Dépôt GitHub privé : accord explicite obtenu le 2026-12-12. Dépôt créé :
+   `https://github.com/abdoul-sanda/boutique-sacs` (privé, remote `origin`),
+   premier commit `e385b87` poussé sur `main`. Commits ensuite par changement
+   lié, aucun secret dans le dépôt.
 7. Ordre 6 vidéo : seulement dès qu'une cible visuelle réelle vérifiable existe.
+8. Approbation Ordre 1 (2026-12-12) : approche A approuvée telle quelle
+   (catalogue vitrine, fiches démo, panier simulé sans checkout).
+9. Nom conservé : `boutique-sacs`.
+10. Prix indicatifs démo autorisés sur les fiches, étiquetés démo. Aucun
+    montant réel n'a été fourni : les prix affichés seront des valeurs de
+    démonstration assumées, jamais présentées comme des prix réels confirmés.
+11. Ton visuel retenu : **haut de gamme**. L'identité (logo) sera créée après
+    le plan, via `architecture-design/logo-designer`, dans cette direction.
 
 ## Jalons
 
@@ -72,6 +81,7 @@ déjà tranchée ci-dessous ne doit être reposée.
   `docs\design-doc.md` (13 488 octets, 266 lignes, vérifié par Mythos).
   Recommandation : approche A (catalogue vitrine, fiches démo, panier simulé
   sans checkout). Aucun code écrit.
-- En attente — Approbation humaine du design doc (approuver / corriger / refuser)
-  et décision sur les points provisoires : nom `boutique-sacs`, gamme, prix démo,
-  ton visuel. Dépôt GitHub privé : accord explicite toujours en attente.
+- 2026-12-12 — Approbation humaine : approche A telle quelle, nom
+  `boutique-sacs` conservé, prix indicatifs démo autorisés, ton haut de gamme,
+  dépôt GitHub privé autorisé puis créé et poussé (`e385b87` sur `main`).
+- En cours — Ordre 2 : plan détaillé (`writing-plans`), puis identité.

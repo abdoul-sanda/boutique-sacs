@@ -4,12 +4,14 @@
   "mode": "MVP",
   "jurisdiction": "Sénégal",
   "legal_gate_level": 0,
-  "current_order": 1,
-  "status": "waiting_human_approval",
+  "current_order": 2,
+  "status": "in_progress",
   "file_ownership": {
     "PROJET.md": "mythos",
     "STATE.json": "mythos",
-    "docs/design-doc.md": "strategie-produit"
+    "docs/design-doc.md": "strategie-produit",
+    "docs/plan.md": "strategie-produit",
+    "brand/": "architecture-design/logo-designer"
   },
   "checklist_17": {
     "1": {"status": "pending", "proof": null},
@@ -30,8 +32,5 @@
     "16": {"status": "pending", "proof": null},
     "17": {"status": "pending", "proof": null}
   },
-  "pending_approvals": [
-    "Approbation humaine du design doc Ordre 1 avant tout code",
-    "Création du dépôt GitHub privé boutique-sacs (accord explicite requis)"
-  ]
+  "pending_approvals": []
 }
