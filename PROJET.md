@@ -102,6 +102,15 @@ déjà tranchée ci-dessous ne doit être reposée.
     agents restent sur le modèle par défaut. Réparer l'authentification
     Google reste une action utilisateur optionnelle (clé jamais collée en
     chat).
+15. Tâche 5 terminée malgré la mort de session (2026-12-12) : la session
+    `developpement/frontend-web` (non épinglée, modèle par défaut) a été
+    tuée par l'erreur `tool_choice` après le build, même patron que les
+    tâches 1 et 2. Travail accepté sur vérification disque par Mythos :
+    build relancé vert (`tsc -b && vite build`, 30 modules), aperçu HTTP 200
+    contrôlé puis arrêté, éléments exigés présents (bandeau démo, prix
+    démo, panier simulé, page 404, crédits footer, 8 produits
+    `produit-01`..`08`). Node v24.22.3, npm 11.19.1. Extension du pin
+    DeepSeek aux agents des tâches 6 et 7 : décision utilisateur en attente.
 
 ## Jalons
 
@@ -131,4 +140,6 @@ déjà tranchée ci-dessous ne doit être reposée.
 - 2026-12-12 — Tâche 4 terminée : registre `docs/photos-licences.md`
   vérifié sur disque (9 lignes, URLs sources complètes, auteurs et crédits
   concordants avec `candidates.json`, comptage `public/photos/` = 9).
-- En cours — Tâche 5 : frontend du site (`developpement/frontend-web`).
+- 2026-12-12 — Tâche 5 terminée : frontend Vite + React + TS construit,
+  build vert vérifié par Mythos (voir décision 15), `dist/` généré.
+- En cours — Tâche 6 : aperçu local HTTP (`devops-infra`).
