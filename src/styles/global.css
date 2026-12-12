@@ -1,0 +1,117 @@
+/*
+ * boutique-sacs — global.css (Task 2 du plan)
+ *
+ * Base sobre et haut de gamme. Toutes les couleurs, polices, espacements,
+ * rayons et largeurs proviennent des variables de tokens.css
+ * (dérivées de brand/tokens.json). Aucune valeur de couleur codée en dur.
+ *
+ * Breakpoints (mobile-first, base = mobile) :
+ *   - base          : mobile, viewport de référence 390 px
+ *   - min-width 48rem  (= 768 px) : tablette
+ *   - min-width 90rem  (= 1440 px) : desktop
+ * Voir docs/design-system.md.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-ink);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-4);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/*
+ * Focus visible obligatoire (WCAG 2.4.7).
+ * L'accent sur le fond papier/surface atteint 5,83:1 / contraste AA,
+ * donc l'indicateur décalé (outline-offset) reste visible sur fond clair
+ * autour des boutons encre.
+ */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Le focus ne doit jamais être supprimé sans remplacement. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

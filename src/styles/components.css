@@ -1,0 +1,370 @@
+/*
+ * boutique-sacs — components.css (Task 2 du plan)
+ *
+ * Classes composants imposées par les Interfaces de la Task 2, ni plus ni
+ * moins. Les styles internes utilisent des sélecteurs d'éléments descendants
+ * (img, a, ul...) pour ne pas introduire de classe non documentée.
+ *
+ * Conventions :
+ *   - couleurs, polices, espacements, rayons, largeurs : variables tokens.css ;
+ *   - cible tactile minimale des éléments interactifs : 2.75rem (44 px) ;
+ *   - photo produit : ratio 4:3, object-fit cover (voir Task 3) ;
+ *   - --color-line ne porte jamais d'information seule (décoratif uniquement).
+ */
+
+/* Lien d'évitement : masqué tant qu'il n'a pas le focus clavier. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  border-radius: var(--radius-btn);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--color-on-ink);
+}
+
+/* En-tête du site. */
+.site-header {
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-header a:focus-visible {
+  color: var(--color-ink);
+}
+
+/* Bandeau démo : visible sur chaque écran, fonds encre / texte clair (AAA). */
+.demo-banner {
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.demo-banner p {
+  margin: 0;
+}
+
+/* Badge « démo » apposé sur les prix et modèles démo. */
+.badge-demo {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-accent-2);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Mention et valeur de prix démo, toujours étiquetées. */
+.price-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.price-demo .badge-demo {
+  font-family: var(--font-body);
+}
+
+/* Bouton principal : fond encre, texte clair (16,37:1, AAA). */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:focus-visible {
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.btn-primary:disabled,
+.btn-primary[aria-disabled="true"] {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink-soft);
+  cursor: not-allowed;
+}
+
+/* Bouton secondaire « fantôme » : fond clair, bordure encre. */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.btn-ghost:focus-visible {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.btn-ghost:disabled,
+.btn-ghost[aria-disabled="true"] {
+  border-color: var(--color-line);
+  color: var(--color-ink-soft);
+  cursor: not-allowed;
+}
+
+/* Carte produit : photo 4:3 réservant son espace (pas de CLS). */
+.product-card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  color: var(--color-ink);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+}
+
+.product-card a {
+  color: var(--color-accent);
+}
+
+.product-card a:hover {
+  color: var(--color-ink);
+}
+
+.product-card .btn-primary,
+.product-card .btn-ghost {
+  margin-top: var(--space-2);
+}
+
+/* Grille catalogue : 1 colonne (mobile), 2 (tablette), 3 puis 4 (desktop). */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (min-width: 90rem) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 var(--space-5);
+  }
+}
+
+/* Filtres du catalogue (boutons de catégorie démo). */
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.catalog-filters button,
+.catalog-filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.catalog-filters button:hover,
+.catalog-filters a:hover {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.catalog-filters button:focus-visible,
+.catalog-filters a:focus-visible {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.catalog-filters button:disabled,
+.catalog-filters button[aria-disabled="true"] {
+  border-color: var(--color-line);
+  color: var(--color-ink-soft);
+  cursor: not-allowed;
+}
+
+/* Panneau panier simulé. */
+.cart-panel {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+}
+
+.cart-panel a {
+  color: var(--color-accent);
+}
+
+.cart-panel a:hover {
+  color: var(--color-ink);
+}
+
+.cart-panel ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.cart-panel li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Pied de page. */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink);
+  padding: var(--space-5) var(--space-3);
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-accent);
+}
+
+.site-footer a:hover {
+  color: var(--color-ink);
+}
+
+.site-footer a:focus-visible {
+  color: var(--color-ink);
+}
+
+/* Liste des crédits photos (vue Crédits, textes du registre mot pour mot). */
+.credits-list {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.credits-list li {
+  margin-bottom: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.credits-list a {
+  color: var(--color-accent);
+}
+
+.credits-list a:hover {
+  color: var(--color-ink);
+}
+
+/* Mouvement réduit : aucune transition décorative ne subsiste. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-ghost,
+  .catalog-filters button,
+  .catalog-filters a {
+    transition: none;
+  }
+}
