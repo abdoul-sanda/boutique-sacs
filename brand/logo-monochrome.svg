@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 184" role="img" aria-labelledby="titre-logo-monochrome">
+  <title id="titre-logo-monochrome">boutique-sacs — monochrome</title>
+  <desc>Logotype boutique-sacs en une seule couleur encre : anse abstraite sur filet, wordmark serif. Réservé aux reproductions monochromes sur fond clair.</desc>
+  <!-- Symbole : anse stylisée, sans sac littéral -->
+  <path d="M58 136 V84 a38 38 0 0 1 76 0 V136" fill="none" stroke="#1C1917" stroke-width="6" stroke-linecap="square"/>
+  <line x1="36" y1="136" x2="156" y2="136" stroke="#1C1917" stroke-width="6" stroke-linecap="square"/>
+  <!-- Wordmark : police système serif, aucune police distante -->
+  <text x="188" y="108" font-family="Georgia, 'Times New Roman', Times, serif" font-size="44" letter-spacing="3" fill="#1C1917">boutique-sacs</text>
+</svg>

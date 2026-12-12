@@ -79,6 +79,14 @@ déjà tranchée ci-dessous ne doit être reposée.
     s'applique : `architecture-design/ui-ux-designer` tiendra le registre
     licence/crédits. La gamme n'est pas précisée : 8 modèles démo génériques
     et prix démo étiquetés, modifiables avant les tâches 3 et 5 sur demande.
+13. Identité T1 livrée et vérifiée le 2026-12-12 (`brand/` : logo, monochrome,
+    favicon, `tokens.json`, guidelines ; contrastes AA/AAA recalculés).
+    Écart de provenance consigné : les 4 premiers fichiers datent du premier
+    lancement du lead `architecture-design`, interrompu par une erreur
+    fournisseur ; la délégation à `logo-designer` n'est pas retraçable et le
+    lead du retry n'a pas pu la rejouer depuis sa session. Le retry a audité
+    le kit et créé les guidelines. Mythos a vérifié sur disque (JSON valide,
+    SVG valides, tailles) et accepté le kit sans régénération.
 
 ## Jalons
 
@@ -92,5 +100,6 @@ déjà tranchée ci-dessous ne doit être reposée.
   dépôt GitHub privé autorisé puis créé et poussé (`e385b87` sur `main`).
 - 2026-12-12 — Ordre 2 : plan `docs/plan.md` produit et vérifié (7 tâches,
   stack Vite + React + TypeScript, build statique).
-- En cours — Tâche 1 du plan : identité haut de gamme (`brand/`), déléguée à
-  `architecture-design`.
+- 2026-12-12 — Tâche 1 terminée : identité `brand/` vérifiée sur disque
+  (voir décision permanente 13 pour l'écart de provenance).
+- En cours — Tâche 2 du plan : design system (`architecture-design/ui-ux-designer`).
