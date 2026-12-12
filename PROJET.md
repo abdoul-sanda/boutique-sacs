@@ -156,4 +156,12 @@ déjà tranchée ci-dessous ne doit être reposée.
   concordants avec `candidates.json`, comptage `public/photos/` = 9).
 - 2026-12-12 — Tâche 5 terminée : frontend Vite + React + TS construit,
   build vert vérifié par Mythos (voir décision 15), `dist/` généré.
-- En cours — Tâche 6 : aperçu local HTTP (`devops-infra`).
+- 2026-12-12 — Tâche 6 terminée : aperçu local HTTP vérifié sur disque par
+  Mythos (`docs/preview-mvp.md`, procédure de reconstruction complète ;
+  serveur `vite preview` PID 20768 laissé en écoute sur 127.0.0.1:4173,
+  `/` → 200 ; Node v24.22.3, npm 11.19.1, 25 paquets, 0 vulnérabilité).
+  Première session T6 crue annulée puis complétée avec écart (son brief
+  interdisait `docs/`) ; relance unique complète, sans `tool_choice` grâce
+  au correctif global (décision 16).
+- En cours — Tâche 7 : vérification légère + socle MVP + `Livrables-Démos/`
+  (`qualite-securite`), sur le serveur T6 réutilisé ou relancé.
