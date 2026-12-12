@@ -87,6 +87,21 @@ déjà tranchée ci-dessous ne doit être reposée.
     lead du retry n'a pas pu la rejouer depuis sa session. Le retry a audité
     le kit et créé les guidelines. Mythos a vérifié sur disque (JSON valide,
     SVG valides, tailles) et accepté le kit sans régénération.
+14. Réparation `tool_choice` (2026-12-12, à la demande de l'utilisateur) :
+    le modèle par défaut (Muse Ember free, provider `opencode`) rejette les
+    valeurs `tool_choice` forcées envoyées par OpenCode à certaines étapes
+    des sous-agents (17 erreurs au log du 10 au 12 décembre, sessions
+    boutique-sacs et autres). Test 1 : pin `google/gemma-4-31b-it` sur
+    `ui-ux-designer` seul, échec immédiat « API key not valid » — la clé du
+    provider `google` est invalide sur cette machine (même erreur les
+    24 novembre et 10 décembre sur d'autres sessions). Test 2 : pin
+    `opencode/deepseek-v4.1-flash-free` sur `ui-ux-designer` seul (ligne
+    `model:` du frontmatter), session terminée normalement sans erreur
+    `tool_choice` (limite `steps: 18` atteinte pendant le repérage photos,
+    rapport honnête rendu). Pin conservé sur cet agent seul ; les autres
+    agents restent sur le modèle par défaut. Réparer l'authentification
+    Google reste une action utilisateur optionnelle (clé jamais collée en
+    chat).
 
 ## Jalons
 
@@ -102,4 +117,10 @@ déjà tranchée ci-dessous ne doit être reposée.
   stack Vite + React + TypeScript, build statique).
 - 2026-12-12 — Tâche 1 terminée : identité `brand/` vérifiée sur disque
   (voir décision permanente 13 pour l'écart de provenance).
-- En cours — Tâche 2 du plan : design system (`architecture-design/ui-ux-designer`).
+- 2026-12-12 — Tâche 2 terminée : design system vérifié sur disque et
+  committé (`301476e`, `docs/design-system.md` + `src/styles/*.css`).
+- 2026-12-12 — Réparation modèle de `ui-ux-designer` (voir décision 14).
+- En cours — Tâche 3 : photos. Repérage fait (63 candidats Pexels indexés
+  dans `candidates.json` temporaire, Unsplash bloqué par anti-bot,
+  Wikimedia écarté car sacs de marque) ; sélection visuelle et dépôt des
+  9 fichiers en cours sur session fraîche.
