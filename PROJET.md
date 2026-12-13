@@ -199,6 +199,27 @@ déjà tranchée ci-dessous ne doit être reposée.
     sous-chemin Pages ; correction confiée à `developpement/frontend-web`
     (lot en cours à la consignation), redéploiement à relancer après
     vérification disque.
+23. **Crédits photos retirés du frontend visible, motion renforcée, icônes
+    Lucide (2026-12-13, demande utilisateur)** : la licence Pexels
+    n'impose pas d'attribution visible ; conformément à la règle
+    permanente, aucun crédit ne s'affiche à l'écran. Supprimés : vue
+    `#credits` (résout vers la 404), composant `PhotoCredits`, lien et
+    bloc de crédits du footer, paragraphe de crédit de la fiche produit,
+    renvoi dans les mentions, règles `.credits-list`. La traçabilité
+    reste interne : `docs/photos-licences.md` et les données de crédit
+    de `src/data/products.ts`, non rendues. Motion renforcée dans
+    `motion.css` (entrée de vue 240 ms, stagger hero 500 ms, révélation
+    au scroll étendue au-delà des cartes, survols photo/carte/boutons,
+    soulignement animé de la navigation, pop du compteur panier), le
+    bloc `prefers-reduced-motion` couvrant tous les effets. Icônes
+    `lucide-react` 1.91.0 (`ShoppingBag`, `ArrowRight`, `ArrowLeft`,
+    `Plus`, taille 18, libellés texte conservés) ; Instagram/Facebook
+    absents de cette version (icônes de marque retirées), les sociaux
+    restent en texte. Écart d'exécution : le spécialiste a épuisé ses
+    étapes, le lead `developpement` a terminé le lot. Docs internes
+    (`docs/design-system.md`, `docs/plan.md`, ligne 3 de
+    `docs/photos-licences.md`) parlent encore de l'ancien affichage :
+    ce fichier fait foi, alignement des docs à leur prochaine retouche.
 
 ## Jalons
 
@@ -277,3 +298,7 @@ déjà tranchée ci-dessous ne doit être reposée.
   navigateur propre à froid (0 erreur, ancienne erreur = cache du
   navigateur). Dépôt public, GitHub Pages actif, chaque push sur `main`
   redéploie automatiquement.
+- 2026-12-13 — Crédits visibles retirés, motion renforcée, icônes Lucide
+  (voir décision 23) : build vert revérifié par Mythos sur disque
+  (2229 modules), grep des crédits visibles à 0 dans `src/`, lot
+  committé et poussé, redéploiement Pages automatique.

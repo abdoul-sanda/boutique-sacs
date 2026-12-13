@@ -1,6 +1,8 @@
 import type { MouseEvent } from "react";
+import { ArrowRight } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { formaterPrixDemo, products } from "../data/products";
+import { useReveal } from "../hooks/useReveal";
 import type { Vue } from "./Header";
 
 type CartPanelProps = {
@@ -9,6 +11,7 @@ type CartPanelProps = {
 
 export function CartPanel({ onNaviguer }: CartPanelProps) {
   const { items, retirer, vider, totalDemo } = useCart();
+  const { ref: refVide, visible: videVisible } = useReveal<HTMLDivElement>();
 
   function versCatalogue(evenement: MouseEvent<HTMLAnchorElement>) {
     evenement.preventDefault();
@@ -27,7 +30,10 @@ export function CartPanel({ onNaviguer }: CartPanelProps) {
       <h1 tabIndex={-1}>Panier</h1>
 
       {lignes.length === 0 ? (
-        <>
+        <div
+          ref={refVide}
+          className={`reveal${videVisible ? " is-visible" : ""}`}
+        >
           <p>Votre panier est vide.</p>
           <p className="price-demo">
             <span>Total : {formaterPrixDemo(0)}</span>
@@ -35,9 +41,10 @@ export function CartPanel({ onNaviguer }: CartPanelProps) {
           <p>
             <a href="#catalogue" className="btn-primary" onClick={versCatalogue}>
               Voir le catalogue
+              <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </p>
-        </>
+        </div>
       ) : (
         <>
           <ul>
@@ -78,6 +85,7 @@ export function CartPanel({ onNaviguer }: CartPanelProps) {
             </button>{" "}
             <a href="#catalogue" className="btn-primary" onClick={versCatalogue}>
               Continuer vers le catalogue
+              <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </p>
         </>

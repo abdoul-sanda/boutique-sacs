@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { MouseEvent } from "react";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import type { ProductDemo } from "../data/products";
-import { creditPour } from "../data/products";
 import { PrixDemo } from "./DemoBadge";
 import { texteAlternatif } from "./ProductCard";
 import type { Vue } from "./Header";
@@ -35,6 +35,7 @@ export function ProductSheet({ produit, onNaviguer }: ProductSheetProps) {
     <article>
       <p>
         <a href="#catalogue" className="btn-ghost" onClick={retourCatalogue}>
+          <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
           Retour au catalogue
         </a>
       </p>
@@ -58,16 +59,17 @@ export function ProductSheet({ produit, onNaviguer }: ProductSheetProps) {
           className={`btn-primary${ajoute ? " is-added" : ""}`}
           onClick={ajouterAuPanier}
         >
+          <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
           Ajouter au panier
         </button>{" "}
         <a href="#panier" className="btn-ghost" onClick={voirPanier}>
           Voir le panier
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </p>
       <p role="status" aria-live="polite">
         {ajoute ? `${produit.nom} ajouté au panier.` : ""}
       </p>
-      <p>{creditPour(produit.creditKey)}</p>
     </article>
   );
 }

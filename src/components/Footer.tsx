@@ -1,5 +1,4 @@
 import type { MouseEvent } from "react";
-import { PHOTO_CREDITS } from "../data/products";
 import type { Vue } from "./Header";
 
 type FooterProps = {
@@ -30,9 +29,6 @@ export function Footer({ onNaviguer }: FooterProps) {
         <a href="#mentions" onClick={versVue("mentions")}>
           Mentions légales
         </a>
-        <a href="#credits" onClick={versVue("credits")}>
-          Crédits photos
-        </a>
       </nav>
 
       <p>Réseaux sociaux :</p>
@@ -59,15 +55,6 @@ export function Footer({ onNaviguer }: FooterProps) {
           TikTok
         </a>
       </p>
-
-      <h2>Crédits photos</h2>
-      <ul className="credits-list">
-        {PHOTO_CREDITS.map((entree) => (
-          <li key={entree.creditKey}>
-            <strong>{entree.fichier}</strong> — {entree.credit}
-          </li>
-        ))}
-      </ul>
 
       <p>
         Boutique-sacs, maroquinerie. Les photos libres illustrent la collection

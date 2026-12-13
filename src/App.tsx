@@ -1,16 +1,17 @@
 import type { CSSProperties, MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { CartPanel } from "./components/CartPanel";
 import { Catalogue } from "./components/Catalogue";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import type { Vue } from "./components/Header";
-import { PhotoCredits } from "./components/PhotoCredits";
 import { ProductCard } from "./components/ProductCard";
 import { ProductSheet } from "./components/ProductSheet";
 import { AproposPage, MentionsPage, Page404 } from "./components/StaticPages";
 import { products } from "./data/products";
 import type { ProductDemo } from "./data/products";
+import { useReveal } from "./hooks/useReveal";
 
 const HASH_VUES: Record<string, Vue> = {
   "#accueil": "accueil",
@@ -18,7 +19,6 @@ const HASH_VUES: Record<string, Vue> = {
   "#panier": "panier",
   "#apropos": "apropos",
   "#mentions": "mentions",
-  "#credits": "credits",
 };
 
 const STYLE_CONTENU: CSSProperties = {
@@ -75,12 +75,6 @@ function metaPourPage(
         description:
           "Mentions légales de boutique-sacs : éditeur, conditions d'utilisation et politique de confidentialité.",
       };
-    case "credits":
-      return {
-        titre: "Crédits photos — Boutique-sacs",
-        description:
-          "Crédits des photos libres utilisées sur boutique-sacs, repris du registre des licences du projet.",
-      };
     case "404":
       return {
         titre: "Page introuvable (404) — Boutique-sacs",
@@ -102,6 +96,9 @@ type AccueilProps = {
 };
 
 function Accueil({ onNaviguer, onOuvrir }: AccueilProps) {
+  const { ref: refSelection, visible: selectionVisible } =
+    useReveal<HTMLDivElement>();
+
   function versVue(vue: Vue) {
     return (evenement: MouseEvent<HTMLAnchorElement>) => {
       evenement.preventDefault();
@@ -128,13 +125,19 @@ function Accueil({ onNaviguer, onOuvrir }: AccueilProps) {
       <p>
         <a href="#catalogue" className="btn-primary" onClick={versVue("catalogue")}>
           Voir le catalogue
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </a>{" "}
         <a href="#apropos" className="btn-ghost" onClick={versVue("apropos")}>
           À propos
         </a>
       </p>
-      <h2>Sélection de modèles</h2>
-      <p>Quatre pièces à découvrir. Prix affichés en F CFA.</p>
+      <div
+        ref={refSelection}
+        className={`reveal${selectionVisible ? " is-visible" : ""}`}
+      >
+        <h2>Sélection de modèles</h2>
+        <p>Quatre pièces à découvrir. Prix affichés en F CFA.</p>
+      </div>
       <ul className="product-grid">
         {products.slice(0, 4).map((produit) => (
           <li key={produit.id}>
@@ -228,7 +231,6 @@ export default function App() {
           {vue === "panier" && <CartPanel onNaviguer={naviguer} />}
           {vue === "apropos" && <AproposPage onNaviguer={naviguer} />}
           {vue === "mentions" && <MentionsPage />}
-          {vue === "credits" && <PhotoCredits />}
           {vue === "404" && <Page404 onNaviguer={naviguer} />}
         </div>
       </main>

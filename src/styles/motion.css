@@ -2,17 +2,25 @@
  * boutique-sacs — motion.css
  *
  * Mouvement sobre et haut de gamme : patterns Magic UI reproduits en CSS/React
- * natif, sans dépendance. Uniquement transform et opacity (aucun layout
- * shift). Couleurs : exclusivement les tokens de tokens.css.
+ * natif, sans dépendance. Les animations ne touchent que transform et opacity
+ * (aucun layout shift) ; les transitions de couleur restent permises.
+ * Couleurs : exclusivement les tokens de tokens.css.
+ *
+ * Couches :
+ *   - entrée de vue (.vue-enter) et stagger du hero (.hero-enter) ;
+ *   - révélation au scroll (.reveal, posée par le hook useReveal) ;
+ *   - micro-interactions (cartes, boutons, liens, compteur du panier) ;
+ *   - pastille du compteur et espacement des icônes Lucide.
  *
  * Accessibilité : tout le mouvement est neutralisé sous
- * prefers-reduced-motion: reduce (bloc final).
+ * prefers-reduced-motion: reduce (bloc final, en complément du bloc global de
+ * global.css).
  */
 
 :root {
   --motion-fast: 160ms;
-  --motion-base: 260ms;
-  --motion-slow: 480ms;
+  --motion-base: 240ms;
+  --motion-slow: 500ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -24,7 +32,7 @@
 @keyframes vue-entree {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 
   to {
@@ -39,23 +47,23 @@
 }
 
 .hero-enter > :nth-child(2) {
-  animation-delay: 60ms;
+  animation-delay: 80ms;
 }
 
 .hero-enter > :nth-child(3) {
-  animation-delay: 120ms;
+  animation-delay: 160ms;
 }
 
 .hero-enter > :nth-child(4) {
-  animation-delay: 180ms;
-}
-
-.hero-enter > :nth-child(5) {
   animation-delay: 240ms;
 }
 
+.hero-enter > :nth-child(5) {
+  animation-delay: 320ms;
+}
+
 .hero-enter > :nth-child(n + 6) {
-  animation-delay: 300ms;
+  animation-delay: 400ms;
 }
 
 @keyframes hero-entree {
@@ -70,10 +78,17 @@
   }
 }
 
+/* Le bloc « Sélection » du hero porte sa propre révélation au scroll :
+   on ne cumule pas l'animation de stagger du hero sur le même élément
+   (son fill-mode masquerait la transition de .reveal). */
+.hero-enter > .reveal {
+  animation: none;
+}
+
 /* Révélation au scroll (classe posée par le hook useReveal). */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   transition:
     opacity var(--motion-base) var(--motion-ease),
     transform var(--motion-base) var(--motion-ease);
@@ -84,23 +99,94 @@
   transform: none;
 }
 
-/* Carte produit : survol/focus en léger lift, sans nouveau visuel. */
+/* Carte produit : lift et ombre douce au survol/focus, sans nouveau visuel. */
 .product-card.reveal {
   transition:
     opacity var(--motion-base) var(--motion-ease),
     transform var(--motion-base) var(--motion-ease),
-    border-color var(--motion-fast) var(--motion-ease);
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-base) var(--motion-ease);
 }
 
 .product-card.reveal.is-visible:hover,
 .product-card.reveal.is-visible:focus-within {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--color-accent);
+  box-shadow: 0 10px 24px
+    color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
-/* Compteur du panier : « pop » à chaque variation (clé React sur le span). */
+/* Photo de carte : zoom très doux au survol/focus de la carte. */
+.product-card img {
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+
+.product-card:hover img,
+.product-card:focus-within img {
+  transform: scale(1.04);
+}
+
+/* Boutons : translation légère au survol, enfoncement au clic. */
+.btn-primary,
+.btn-ghost {
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.btn-primary:not(:disabled):not([aria-disabled="true"]):hover,
+.btn-ghost:not(:disabled):not([aria-disabled="true"]):hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:not(:disabled):not([aria-disabled="true"]):active,
+.btn-ghost:not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(0);
+}
+
+/* Liens de navigation : soulignement animé au survol et au focus clavier. */
+.site-header nav a,
+.site-footer nav a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--motion-fast) ease,
+    text-decoration-color var(--motion-fast) var(--motion-ease);
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible,
+.site-footer nav a:hover,
+.site-footer nav a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Icônes Lucide : espacement avec le libellé texte, jamais de remplacement. */
+.btn-primary,
+.btn-ghost,
+.site-header a,
+.site-footer a {
+  gap: var(--space-1);
+}
+
+/* Compteur du panier : pastille et « pop » à chaque variation. */
 .cart-count {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -166,6 +252,30 @@
   .product-card.reveal.is-visible:hover,
   .product-card.reveal.is-visible:focus-within {
     transform: none;
+    transition: none;
+  }
+
+  .product-card img,
+  .product-card:hover img,
+  .product-card:focus-within img {
+    transform: none;
+    transition: none;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    transition: none;
+  }
+
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .btn-primary:active,
+  .btn-ghost:active {
+    transform: none;
+  }
+
+  .site-header nav a,
+  .site-footer nav a {
     transition: none;
   }
 }

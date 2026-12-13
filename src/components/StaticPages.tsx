@@ -1,4 +1,6 @@
 import type { MouseEvent } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useReveal } from "../hooks/useReveal";
 import type { Vue } from "./Header";
 
 type StaticPageProps = {
@@ -13,8 +15,10 @@ function lienVue(vue: Vue, onNaviguer: (vue: Vue) => void) {
 }
 
 export function AproposPage({ onNaviguer }: StaticPageProps) {
+  const { ref, visible } = useReveal<HTMLElement>();
+
   return (
-    <section>
+    <section ref={ref} className={`reveal${visible ? " is-visible" : ""}`}>
       <h1 tabIndex={-1}>À propos</h1>
       <p>
         Boutique-sacs est une maroquinerie : sacs et pochettes choisis pour
@@ -22,9 +26,8 @@ export function AproposPage({ onNaviguer }: StaticPageProps) {
         pour composer votre sélection.
       </p>
       <p>
-        Les photos utilisées sont des visuels libres illustratifs, crédités
-        dans la vue Crédits photos, et ne représentent pas des produits réels
-        de la boutique.
+        Les photos utilisées sont des visuels libres illustratifs et ne
+        représentent pas des produits réels de la boutique.
       </p>
       <h2>Contact</h2>
       <p>
@@ -39,6 +42,7 @@ export function AproposPage({ onNaviguer }: StaticPageProps) {
           onClick={lienVue("catalogue", onNaviguer)}
         >
           Voir le catalogue
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </p>
     </section>
@@ -46,8 +50,10 @@ export function AproposPage({ onNaviguer }: StaticPageProps) {
 }
 
 export function MentionsPage() {
+  const { ref, visible } = useReveal<HTMLElement>();
+
   return (
-    <section>
+    <section ref={ref} className={`reveal${visible ? " is-visible" : ""}`}>
       <h1 tabIndex={-1}>Mentions légales</h1>
       <p>
         Page prévue au niveau juridique 0 pour le MVP (juridiction Sénégal
@@ -80,8 +86,10 @@ export function MentionsPage() {
 }
 
 export function Page404({ onNaviguer }: StaticPageProps) {
+  const { ref, visible } = useReveal<HTMLElement>();
+
   return (
-    <section>
+    <section ref={ref} className={`reveal${visible ? " is-visible" : ""}`}>
       <h1 tabIndex={-1}>404 — Page introuvable</h1>
       <p>
         La page demandée n&apos;existe pas. Vérifiez le lien utilisé, ou
@@ -93,6 +101,7 @@ export function Page404({ onNaviguer }: StaticPageProps) {
           className="btn-primary"
           onClick={lienVue("accueil", onNaviguer)}
         >
+          <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
           Retour à l&apos;accueil
         </a>{" "}
         <a
@@ -101,6 +110,7 @@ export function Page404({ onNaviguer }: StaticPageProps) {
           onClick={lienVue("catalogue", onNaviguer)}
         >
           Voir le catalogue
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </p>
     </section>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import { ArrowRight, Plus } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import type { ProductDemo } from "../data/products";
 import { useReveal } from "../hooks/useReveal";
@@ -80,6 +81,7 @@ export function ProductCard({ produit, onOuvrir }: ProductCardProps) {
               : `Ajouter le ${produit.nom.toLowerCase()} au panier`
           }
         >
+          <Plus size={18} strokeWidth={1.75} aria-hidden="true" />
           {ajoute ? "Ajouté" : "Ajouter au panier"}
         </button>{" "}
         <a
@@ -89,6 +91,7 @@ export function ProductCard({ produit, onOuvrir }: ProductCardProps) {
           aria-label={`Voir la fiche du ${produit.nom.toLowerCase()}`}
         >
           Voir la fiche
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </p>
     </article>

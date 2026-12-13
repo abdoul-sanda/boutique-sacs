@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import { ShoppingBag } from "lucide-react";
 import logoUrl from "../../brand/logo.svg";
 import { useCart } from "../context/CartContext";
 
@@ -9,7 +10,6 @@ export type Vue =
   | "panier"
   | "apropos"
   | "mentions"
-  | "credits"
   | "404";
 
 type HeaderProps = {
@@ -65,14 +65,14 @@ export function Header({ vueCourante, onNaviguer }: HeaderProps) {
           onClick={versVue("panier")}
           aria-current={vueCourante === "panier" ? "page" : undefined}
         >
-          Panier (
+          <ShoppingBag size={18} strokeWidth={1.75} aria-hidden="true" />
+          Panier
           <span
             key={nombreArticles}
             className={nombreArticles > 0 ? "cart-count is-pop" : "cart-count"}
           >
             {nombreArticles}
           </span>
-          )
         </a>
       </nav>
     </header>
