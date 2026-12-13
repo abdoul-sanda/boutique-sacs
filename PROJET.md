@@ -272,3 +272,8 @@ déjà tranchée ci-dessous ne doit être reposée.
   Pages activé, workflow `49086416825` en succès, site vérifié en HTTP 200
   sur l'adresse publique et dans le navigateur. Correction des chemins
   photos sous sous-chemin en cours chez `developpement`.
+- 2026-12-13 — Correction photos terminée : commit `4e7904b` poussé, run
+  `49086650703` en succès, photos publiques en HTTP 200, console du
+  navigateur propre à froid (0 erreur, ancienne erreur = cache du
+  navigateur). Dépôt public, GitHub Pages actif, chaque push sur `main`
+  redéploie automatiquement.
