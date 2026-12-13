@@ -19,7 +19,10 @@
     "Livrables-Démos/verification-mvp.md": "qualite-securite",
     "Livrables-Démos/README-livrable.md": "qualite-securite",
     "Livrables-Démos/captures/": "qualite-securite/qa-automation",
-    "Livrables-Démos/*.mp4": "architecture-design/video-preview"
+    "Livrables-Démos/*.mp4": "architecture-design/video-preview",
+    "vite.config.ts": "devops-infra",
+    ".github/workflows/deploy.yml": "devops-infra",
+    "docs/github-pages.md": "devops-infra"
   },
   "checklist_17": {
     "1": {"status": "na", "proof": "MVP : aucun déploiement production (aperçu local seul)", "na_reason": "mode MVP, socle limité aux items 15 et 17"},
@@ -40,5 +43,7 @@
     "16": {"status": "na", "proof": "MVP : aucun serveur dédié ni SSH exposé", "na_reason": "mode MVP"},
     "17": {"status": "pass", "proof": "Livrables-Démos/proofs-securite.txt contrôle C4 confirmé (devsecops via lead) : aucune credential réelle dans dist/, index.html, package*.json, STATE.json, .gitignore"}
   },
-  "pending_approvals": []
+  "pending_approvals": [
+    "Activation GitHub Pages du dépôt abdoul-sanda/boutique-sacs : lot prêt (workflow + base ./), publication externe en attente d'accord explicite de l'utilisateur (règle 9) ; procédure un-clic dans docs/github-pages.md"
+  ]
 }

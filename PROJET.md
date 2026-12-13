@@ -149,6 +149,26 @@ déjà tranchée ci-dessous ne doit être reposée.
     panier simulé non persistant ; les trois spécialistes qualité sont
     morts d'étapes à chaque manche, le lead a produit lui-même (repli
     prévu au brief).
+19. Incident de config devops-infra restauré (2026-12-13) : un script de
+    réépinglage de modèle a tronqué à 0 octet les trois fichiers
+    `agents/devops-infra.md`, `agents/devops-infra/cicd.md` et
+    `agents/devops-infra/cloud-infra.md` (ouverture en écriture avant
+    relecture dans la même expression). Contenu intégral restauré depuis
+    la sauvegarde `agents-backup-20261212` et vérifié sur disque
+    (7 738 / 5 972 / 5 859 octets), épingle `opencode/subq-savant-1.4-free`
+    posée aux trois fichiers et aux quatre sous-agents de profondeur 3 de
+    la branche (7 fichiers au total). Leçon consignée : tout script
+    d'édition relit toujours le fichier en entier avant d'écrire ; jamais
+    d'ouverture en écriture dans la même expression qu'une lecture.
+20. Publication GitHub Pages préparée (2026-12-13, à la demande) :
+    `base: "./"` dans `vite.config.ts`, workflow
+    `.github/workflows/deploy.yml` (build puis artefact `dist/` servi à la
+    racine : `dist/index.html` est le bon fichier index, en un clic après
+    Settings → Pages → Source : GitHub Actions), mode d'emploi dans
+    `docs/github-pages.md`. Build vert revérifié, assets relatifs prouvés
+    dans `dist/index.html`, site ouvert dans le navigateur via Playwright
+    sur l'aperçu local (HTTP 200). L'activation de Pages n'a pas été
+    effectuée : publication externe, accord explicite requis (règle 9).
 
 ## Jalons
 
@@ -205,3 +225,11 @@ déjà tranchée ci-dessous ne doit être reposée.
   scripts) sont restés dans le dossier temporaire hors projet, conformément
   au scope. Aucune publication effectuée. Mode MVP livré ; tout passage en
   production exigerait un basculement STANDARD avec accord humain.
+- 2026-12-13 — Lot GitHub Pages prêt (voir décisions 19 et 20) :
+  `vite.config.ts` (`base: "./"`), `.github/workflows/deploy.yml`,
+  `docs/github-pages.md` vérifiés sur disque par Mythos (tailles
+  conformes au rapport : 150 / 919 / 1 062 octets) ; aperçu local
+  relancé (`npm run preview`, 127.0.0.1:4173, HTTP 200) et site ouvert
+  dans le navigateur via Playwright (titre « Boutique-sacs — Site
+  vitrine de démonstration », contenu rendu complet). Activation
+  Pages en attente d'accord explicite.
