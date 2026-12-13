@@ -1,0 +1,171 @@
+/*
+ * boutique-sacs — motion.css
+ *
+ * Mouvement sobre et haut de gamme : patterns Magic UI reproduits en CSS/React
+ * natif, sans dépendance. Uniquement transform et opacity (aucun layout
+ * shift). Couleurs : exclusivement les tokens de tokens.css.
+ *
+ * Accessibilité : tout le mouvement est neutralisé sous
+ * prefers-reduced-motion: reduce (bloc final).
+ */
+
+:root {
+  --motion-fast: 160ms;
+  --motion-base: 260ms;
+  --motion-slow: 480ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Transition d'entrée entre vues hash (conteneur re-monté à chaque vue). */
+.vue-enter {
+  animation: vue-entree var(--motion-base) var(--motion-ease) both;
+}
+
+@keyframes vue-entree {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Entrée du hero : chaque enfant apparaît en décalé (stagger). */
+.hero-enter > * {
+  animation: hero-entree var(--motion-slow) var(--motion-ease) both;
+}
+
+.hero-enter > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.hero-enter > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.hero-enter > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.hero-enter > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.hero-enter > :nth-child(n + 6) {
+  animation-delay: 300ms;
+}
+
+@keyframes hero-entree {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Révélation au scroll (classe posée par le hook useReveal). */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Carte produit : survol/focus en léger lift, sans nouveau visuel. */
+.product-card.reveal {
+  transition:
+    opacity var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+.product-card.reveal.is-visible:hover,
+.product-card.reveal.is-visible:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+/* Compteur du panier : « pop » à chaque variation (clé React sur le span). */
+.cart-count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-count.is-pop {
+  animation: compteur-pop 320ms var(--motion-ease);
+}
+
+@keyframes compteur-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Feedback d'ajout au panier : impulsion brève du bouton. */
+.btn-primary.is-added {
+  background-color: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-on-accent);
+  animation: ajout-pulse 320ms var(--motion-ease);
+}
+
+@keyframes ajout-pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Mouvement réduit : aucun mouvement, aucun décalage, aucune transition. */
+@media (prefers-reduced-motion: reduce) {
+  .vue-enter,
+  .hero-enter > *,
+  .cart-count.is-pop,
+  .btn-primary.is-added {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .product-card.reveal,
+  .product-card.reveal.is-visible:hover,
+  .product-card.reveal.is-visible:focus-within {
+    transform: none;
+    transition: none;
+  }
+}

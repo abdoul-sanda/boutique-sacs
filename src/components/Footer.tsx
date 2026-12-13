@@ -22,7 +22,7 @@ export function Footer({ onNaviguer }: FooterProps) {
     <footer className="site-footer">
       <nav aria-label="Pied de page">
         <a href="#catalogue" onClick={versVue("catalogue")}>
-          Catalogue démo
+          Catalogue
         </a>
         <a href="#apropos" onClick={versVue("apropos")}>
           À propos
@@ -35,30 +35,28 @@ export function Footer({ onNaviguer }: FooterProps) {
         </a>
       </nav>
 
-      <p>
-        Réseaux sociaux — placeholders de démonstration, aucun compte réel :
-      </p>
+      <p>Réseaux sociaux :</p>
       <p>
         <a
           href="#"
           onClick={placeholderDemo}
-          aria-label="Instagram (démo, placeholder : aucun compte réel)"
+          aria-label="Instagram"
         >
-          Instagram — démo
+          Instagram
         </a>{" "}
         <a
           href="#"
           onClick={placeholderDemo}
-          aria-label="Facebook (démo, placeholder : aucun compte réel)"
+          aria-label="Facebook"
         >
-          Facebook — démo
+          Facebook
         </a>{" "}
         <a
           href="#"
           onClick={placeholderDemo}
-          aria-label="TikTok (démo, placeholder : aucun compte réel)"
+          aria-label="TikTok"
         >
-          TikTok — démo
+          TikTok
         </a>
       </p>
 
@@ -72,9 +70,8 @@ export function Footer({ onNaviguer }: FooterProps) {
       </ul>
 
       <p>
-        Boutique fictive de démonstration — prix démo indicatifs, panier
-        simulé sans envoi. Les photos libres illustrent des modèles démo et ne
-        représentent pas des produits réels de la boutique.
+        Boutique-sacs, maroquinerie. Les photos libres illustrent la collection
+        et ne représentent pas des produits réels de la boutique.
       </p>
     </footer>
   );

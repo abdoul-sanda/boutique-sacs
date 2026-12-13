@@ -1,7 +1,9 @@
+import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { useCart } from "../context/CartContext";
 import type { ProductDemo } from "../data/products";
-import { DemoBadge, PrixDemo } from "./DemoBadge";
+import { useReveal } from "../hooks/useReveal";
+import { PrixDemo } from "./DemoBadge";
 
 type ProductCardProps = {
   produit: ProductDemo;
@@ -14,14 +16,40 @@ export function texteAlternatif(produit: ProductDemo): string {
 
 export function ProductCard({ produit, onOuvrir }: ProductCardProps) {
   const { ajouter } = useCart();
+  const { ref, visible } = useReveal<HTMLElement>();
+  const [ajoute, setAjoute] = useState<boolean>(false);
+  const minuteur = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (minuteur.current !== null) {
+        window.clearTimeout(minuteur.current);
+      }
+    };
+  }, []);
 
   function ouvrirFiche(evenement: MouseEvent<HTMLAnchorElement>) {
     evenement.preventDefault();
     onOuvrir(produit);
   }
 
+  function ajouterAuPanier() {
+    ajouter(produit.id);
+    setAjoute(true);
+    if (minuteur.current !== null) {
+      window.clearTimeout(minuteur.current);
+    }
+    minuteur.current = window.setTimeout(() => {
+      setAjoute(false);
+      minuteur.current = null;
+    }, 1400);
+  }
+
   return (
-    <article className="product-card">
+    <article
+      ref={ref}
+      className={`product-card reveal${visible ? " is-visible" : ""}`}
+    >
       <img
         src={produit.photo}
         alt={texteAlternatif(produit)}
@@ -34,23 +62,25 @@ export function ProductCard({ produit, onOuvrir }: ProductCardProps) {
         <a
           href={`#${produit.slug}`}
           onClick={ouvrirFiche}
-          aria-label={`Voir la fiche démo du ${produit.nom.toLowerCase()}`}
+          aria-label={`Voir la fiche du ${produit.nom.toLowerCase()}`}
         >
           {produit.nom}
         </a>
       </h3>
-      <p>
-        <DemoBadge /> {produit.categorie} — modèle démo générique.
-      </p>
+      <p>{produit.categorie} — pièce de la collection.</p>
       <PrixDemo prixDemo={produit.prixDemo} />
       <p>
         <button
           type="button"
-          className="btn-primary"
-          onClick={() => ajouter(produit.id)}
-          aria-label={`Ajouter le ${produit.nom.toLowerCase()} au panier simulé`}
+          className={`btn-primary${ajoute ? " is-added" : ""}`}
+          onClick={ajouterAuPanier}
+          aria-label={
+            ajoute
+              ? "Ajouté au panier"
+              : `Ajouter le ${produit.nom.toLowerCase()} au panier`
+          }
         >
-          Ajouter au panier simulé
+          {ajoute ? "Ajouté" : "Ajouter au panier"}
         </button>{" "}
         <a
           href={`#${produit.slug}`}

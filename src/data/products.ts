@@ -71,7 +71,7 @@ export const PHOTO_CREDITS: PhotoCreditDemo[] = [
 
 export function creditPour(cle: string): string {
   const entree = PHOTO_CREDITS.find((item) => item.creditKey === cle);
-  return entree ? entree.credit : "Crédit photo de démonstration à compléter";
+  return entree ? entree.credit : "Crédit photo à compléter";
 }
 
 export function formaterPrixDemo(prixDemo: number): string {
@@ -86,103 +86,103 @@ export const CATEGORIES_DEMO: string[] = [
   "Porté main",
   "Porté épaule",
   "Pochette",
-  "Nouveautés démo",
+  "Nouveautés",
 ];
 
 export const products: ProductDemo[] = [
   {
     id: "produit-01",
     slug: "modele-demo-1",
-    nom: "Modèle démo 1",
+    nom: "Modèle 1",
     categorie: "Porté main",
     photo: "/photos/produit-01.jpg",
     creditKey: "produit-01",
     description:
-      "Sac porté main de démonstration, lignes simples et finitions sobres. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Sac porté main, lignes simples et finitions sobres.",
     prixDemo: 45000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-02",
     slug: "modele-demo-2",
-    nom: "Modèle démo 2",
+    nom: "Modèle 2",
     categorie: "Porté épaule",
     photo: "/photos/produit-02.jpg",
     creditKey: "produit-02",
     description:
-      "Sac porté épaule de démonstration au format générique. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Sac porté épaule au format épuré.",
     prixDemo: 39000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-03",
     slug: "modele-demo-3",
-    nom: "Modèle démo 3",
+    nom: "Modèle 3",
     categorie: "Pochette",
     photo: "/photos/produit-03.jpg",
     creditKey: "produit-03",
     description:
-      "Pochette de démonstration au format compact et générique. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Pochette au format compact.",
     prixDemo: 28000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-04",
     slug: "modele-demo-4",
-    nom: "Modèle démo 4",
+    nom: "Modèle 4",
     categorie: "Porté main",
     photo: "/photos/produit-04.jpg",
     creditKey: "produit-04",
     description:
-      "Sac porté main de démonstration aux volumes génériques. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Sac porté main aux volumes généreux.",
     prixDemo: 62000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-05",
     slug: "modele-demo-5",
-    nom: "Modèle démo 5",
+    nom: "Modèle 5",
     categorie: "Porté épaule",
     photo: "/photos/produit-05.jpg",
     creditKey: "produit-05",
     description:
-      "Sac porté épaule de démonstration au style neutre. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Sac porté épaule au style neutre.",
     prixDemo: 54000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-06",
     slug: "modele-demo-6",
-    nom: "Modèle démo 6",
+    nom: "Modèle 6",
     categorie: "Pochette",
     photo: "/photos/produit-06.jpg",
     creditKey: "produit-06",
     description:
-      "Pochette de démonstration aux anses fines et génériques. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Pochette aux anses fines.",
     prixDemo: 35000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-07",
     slug: "modele-demo-7",
-    nom: "Modèle démo 7",
+    nom: "Modèle 7",
     categorie: "Porté main",
     photo: "/photos/produit-07.jpg",
     creditKey: "produit-07",
     description:
-      "Sac porté main de démonstration en grand format générique. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Sac porté main en grand format.",
     prixDemo: 78000,
     deviseDemo: "XOF",
   },
   {
     id: "produit-08",
     slug: "modele-demo-8",
-    nom: "Modèle démo 8",
+    nom: "Modèle 8",
     categorie: "Porté épaule",
     photo: "/photos/produit-08.jpg",
     creditKey: "produit-08",
     description:
-      "Sac porté épaule de démonstration aux détails génériques. Photo libre illustrative : ce modèle fictif ne correspond à aucun produit réel de la boutique.",
+      "Sac porté épaule aux détails soignés.",
     prixDemo: 89000,
     deviseDemo: "XOF",
   },

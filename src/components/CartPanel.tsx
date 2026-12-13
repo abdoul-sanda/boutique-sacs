@@ -1,7 +1,6 @@
 import type { MouseEvent } from "react";
 import { useCart } from "../context/CartContext";
 import { formaterPrixDemo, products } from "../data/products";
-import { DemoBadge } from "./DemoBadge";
 import type { Vue } from "./Header";
 
 type CartPanelProps = {
@@ -25,27 +24,17 @@ export function CartPanel({ onNaviguer }: CartPanelProps) {
 
   return (
     <section className="cart-panel">
-      <h1 tabIndex={-1}>
-        Panier simulé <DemoBadge />
-      </h1>
-      <p>Panier simulé : aucune commande ne sera envoyée.</p>
-      <p>
-        Les prix sont des valeurs de démonstration (prix démo indicatif,
-        boutique fictive). Ce panneau ne transmet rien et ne permet aucun achat
-        réel.
-      </p>
+      <h1 tabIndex={-1}>Panier</h1>
 
       {lignes.length === 0 ? (
         <>
-          <p>Votre panier simulé est vide.</p>
+          <p>Votre panier est vide.</p>
           <p className="price-demo">
-            <DemoBadge />
-            <span>{formaterPrixDemo(0)}</span>
-            <span>Prix démo indicatif — total démo : 0</span>
+            <span>Total : {formaterPrixDemo(0)}</span>
           </p>
           <p>
             <a href="#catalogue" className="btn-primary" onClick={versCatalogue}>
-              Voir le catalogue démo
+              Voir le catalogue
             </a>
           </p>
         </>
@@ -60,17 +49,16 @@ export function CartPanel({ onNaviguer }: CartPanelProps) {
                 <li key={item.productId}>
                   <span>
                     <strong>{produit.nom}</strong> ({produit.categorie}) ×{" "}
-                    {item.quantite} — {formaterPrixDemo(produit.prixDemo)}{" "}
-                    <DemoBadge />
+                    {item.quantite}
                   </span>
                   <span>
-                    Sous-total démo :{" "}
+                    Sous-total :{" "}
                     {formaterPrixDemo(produit.prixDemo * item.quantite)}{" "}
                     <button
                       type="button"
                       className="btn-ghost"
                       onClick={() => retirer(item.productId)}
-                      aria-label={`Retirer un exemplaire du ${produit.nom.toLowerCase()} du panier simulé`}
+                      aria-label={`Retirer un exemplaire du ${produit.nom.toLowerCase()} du panier`}
                     >
                       Retirer un article
                     </button>
@@ -81,14 +69,12 @@ export function CartPanel({ onNaviguer }: CartPanelProps) {
           </ul>
 
           <p className="price-demo">
-            <DemoBadge />
-            <span>Total démo : {formaterPrixDemo(totalDemo)}</span>
-            <span>Prix démo indicatif</span>
+            <span>Total : {formaterPrixDemo(totalDemo)}</span>
           </p>
 
           <p>
             <button type="button" className="btn-ghost" onClick={vider}>
-              Vider le panier simulé
+              Vider le panier
             </button>{" "}
             <a href="#catalogue" className="btn-primary" onClick={versCatalogue}>
               Continuer vers le catalogue

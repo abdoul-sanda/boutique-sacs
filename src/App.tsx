@@ -48,50 +48,50 @@ function metaPourPage(
   switch (vue) {
     case "catalogue":
       return {
-        titre: "Catalogue démo — Boutique-sacs",
+        titre: "Catalogue — Boutique-sacs",
         description:
-          "Catalogue démo de boutique-sacs : huit modèles démo génériques, prix démo indicatifs, boutique fictive sans achat réel.",
+          "Catalogue de boutique-sacs : sacs et pochettes, huit modèles, prix indicatifs en F CFA.",
       };
     case "produit":
       return {
-        titre: `${produit?.nom ?? "Modèle démo"} — Fiche démo | Boutique-sacs`,
-        description: `Fiche démo du ${produit?.nom ?? "modèle démo"} (${produit?.categorie ?? "catégorie démo"}) : prix démo indicatif, panier simulé, aucun achat réel.`,
+        titre: `${produit?.nom ?? "Fiche produit"} | Boutique-sacs`,
+        description: `Fiche du ${produit?.nom ?? "modèle"} (${produit?.categorie ?? "maroquinerie"}) : prix indicatif et ajout au panier.`,
       };
     case "panier":
       return {
-        titre: "Panier simulé — Boutique-sacs",
+        titre: "Panier — Boutique-sacs",
         description:
-          "Panier simulé de démonstration : ajout et retrait d'articles démo, total démo indicatif, aucune commande ne sera envoyée.",
+          "Panier de boutique-sacs : consultez votre sélection, ajustez les quantités et suivez le total.",
       };
     case "apropos":
       return {
-        titre: "À propos (démo) — Boutique-sacs",
+        titre: "À propos — Boutique-sacs",
         description:
-          "À propos de la boutique fictive boutique-sacs : site vitrine de démonstration, sans équipe, local ni produit réel présentés.",
+          "À propos de boutique-sacs, maroquinerie : la maison, le contact et les informations du site.",
       };
     case "mentions":
       return {
-        titre: "Mentions légales (démo) — Boutique-sacs",
+        titre: "Mentions légales — Boutique-sacs",
         description:
-          "Mentions légales de démonstration au niveau 0 : zones éditeur, CGU et confidentialité à compléter avant toute mise en production.",
+          "Mentions légales de boutique-sacs : éditeur, conditions d'utilisation et politique de confidentialité.",
       };
     case "credits":
       return {
         titre: "Crédits photos — Boutique-sacs",
         description:
-          "Crédits des photos libres Pexels utilisées par la démonstration boutique-sacs, repris du registre des licences du projet.",
+          "Crédits des photos libres utilisées sur boutique-sacs, repris du registre des licences du projet.",
       };
     case "404":
       return {
         titre: "Page introuvable (404) — Boutique-sacs",
         description:
-          "Page 404 de la démonstration boutique-sacs : la page demandée n'existe pas, retournez à l'accueil ou au catalogue démo.",
+          "La page demandée n'existe pas : retournez à l'accueil ou parcourez le catalogue.",
       };
     case "accueil":
       return {
-        titre: "Boutique-sacs — Site vitrine de démonstration",
+        titre: "Boutique-sacs — Maroquinerie",
         description:
-          "Boutique-sacs, site vitrine de démonstration : catalogue de modèles démo et panier simulé. Prix démo indicatifs, aucun achat réel n'est possible sur cette page.",
+          "Boutique-sacs, maroquinerie : catalogue de sacs et pochettes, fiches produits et panier.",
       };
   }
 }
@@ -110,16 +110,15 @@ function Accueil({ onNaviguer, onOuvrir }: AccueilProps) {
   }
 
   return (
-    <section>
-      <h1 tabIndex={-1}>Boutique-sacs — vitrine de démonstration</h1>
+    <section className="hero-enter">
+      <h1 tabIndex={-1}>Boutique-sacs</h1>
       <p>
-        Une boutique fictive présentée comme un site vitrine haut de gamme :
-        huit modèles démo génériques, des fiches démo et un panier simulé.
-        Aucun achat réel n&apos;est possible sur cette page.
+        Sacs et pochettes choisis pour leurs lignes sobres : huit modèles, des
+        fiches détaillées et un panier pour composer votre sélection.
       </p>
       <img
         src="/photos/hero-boutique.jpg"
-        alt="Photo libre illustrative d'un sac porté main posé sur une table claire (visuel de démonstration, pas un produit réel de la boutique)"
+        alt="Sac porté main posé sur une table claire"
         width={2400}
         height={1800}
         fetchPriority="high"
@@ -128,16 +127,14 @@ function Accueil({ onNaviguer, onOuvrir }: AccueilProps) {
       />
       <p>
         <a href="#catalogue" className="btn-primary" onClick={versVue("catalogue")}>
-          Voir le catalogue démo
+          Voir le catalogue
         </a>{" "}
         <a href="#apropos" className="btn-ghost" onClick={versVue("apropos")}>
-          À propos de la démo
+          À propos
         </a>
       </p>
-      <h2>Sélection de modèles démo</h2>
-      <p>
-        Aperçu de quatre modèles démo. Prix démo indicatif — boutique fictive.
-      </p>
+      <h2>Sélection de modèles</h2>
+      <p>Quatre pièces à découvrir. Prix affichés en F CFA.</p>
       <ul className="product-grid">
         {products.slice(0, 4).map((produit) => (
           <li key={produit.id}>
@@ -210,25 +207,30 @@ export default function App() {
       </a>
       <Header vueCourante={vue} onNaviguer={naviguer} />
       <main id="contenu" tabIndex={-1} style={STYLE_CONTENU}>
-        {vue === "accueil" && (
-          <Accueil onNaviguer={naviguer} onOuvrir={ouvrirProduit} />
-        )}
-        {vue === "catalogue" && <Catalogue onOuvrir={ouvrirProduit} />}
-        {vue === "produit" &&
-          (produitSelectionne ? (
-            <ProductSheet
-              key={produitSelectionne.id}
-              produit={produitSelectionne}
-              onNaviguer={naviguer}
-            />
-          ) : (
-            <Page404 onNaviguer={naviguer} />
-          ))}
-        {vue === "panier" && <CartPanel onNaviguer={naviguer} />}
-        {vue === "apropos" && <AproposPage onNaviguer={naviguer} />}
-        {vue === "mentions" && <MentionsPage />}
-        {vue === "credits" && <PhotoCredits />}
-        {vue === "404" && <Page404 onNaviguer={naviguer} />}
+        <div
+          key={`${vue}-${produitSelectionne?.id ?? ""}`}
+          className="vue-enter"
+        >
+          {vue === "accueil" && (
+            <Accueil onNaviguer={naviguer} onOuvrir={ouvrirProduit} />
+          )}
+          {vue === "catalogue" && <Catalogue onOuvrir={ouvrirProduit} />}
+          {vue === "produit" &&
+            (produitSelectionne ? (
+              <ProductSheet
+                key={produitSelectionne.id}
+                produit={produitSelectionne}
+                onNaviguer={naviguer}
+              />
+            ) : (
+              <Page404 onNaviguer={naviguer} />
+            ))}
+          {vue === "panier" && <CartPanel onNaviguer={naviguer} />}
+          {vue === "apropos" && <AproposPage onNaviguer={naviguer} />}
+          {vue === "mentions" && <MentionsPage />}
+          {vue === "credits" && <PhotoCredits />}
+          {vue === "404" && <Page404 onNaviguer={naviguer} />}
+        </div>
       </main>
       <Footer onNaviguer={naviguer} />
     </>

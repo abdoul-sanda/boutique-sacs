@@ -19,15 +19,13 @@ export function Catalogue({ onOuvrir }: CatalogueProps) {
 
   return (
     <section>
-      <h1 tabIndex={-1}>Catalogue démo</h1>
+      <h1 tabIndex={-1}>Catalogue</h1>
       <p>
-        Huit modèles démo génériques, photographiés avec des visuels libres
-        illustratifs. Les prix affichés sont des prix démo indicatifs d&apos;une
-        boutique fictive : aucun modèle présenté ici n&apos;est un produit réel
-        de la boutique.
+        Huit modèles photographiés avec des visuels libres illustratifs, prix
+        indicatifs en F CFA.
       </p>
 
-      <div className="catalog-filters" role="group" aria-label="Filtrer par catégorie démo">
+      <div className="catalog-filters" role="group" aria-label="Filtrer par catégorie">
         {FILTRES.map((filtre) => (
           <button
             key={filtre}
@@ -41,12 +39,12 @@ export function Catalogue({ onOuvrir }: CatalogueProps) {
       </div>
 
       <p role="status" aria-live="polite">
-        {visibles.length} modèle{visibles.length > 1 ? "s" : ""} démo
+        {visibles.length} modèle{visibles.length > 1 ? "s" : ""}
         {categorie === "Toutes" ? "" : ` en catégorie « ${categorie} »`}
       </p>
 
       {visibles.length === 0 ? (
-        <p>Aucun modèle démo dans cette catégorie pour l&apos;instant.</p>
+        <p>Aucun modèle dans cette catégorie pour l&apos;instant.</p>
       ) : (
         <ul className="product-grid">
           {visibles.map((produit) => (

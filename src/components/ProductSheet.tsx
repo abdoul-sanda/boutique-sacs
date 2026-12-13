@@ -3,7 +3,7 @@ import type { MouseEvent } from "react";
 import { useCart } from "../context/CartContext";
 import type { ProductDemo } from "../data/products";
 import { creditPour } from "../data/products";
-import { DemoBadge, PrixDemo } from "./DemoBadge";
+import { PrixDemo } from "./DemoBadge";
 import { texteAlternatif } from "./ProductCard";
 import type { Vue } from "./Header";
 
@@ -38,9 +38,7 @@ export function ProductSheet({ produit, onNaviguer }: ProductSheetProps) {
           Retour au catalogue
         </a>
       </p>
-      <h1 tabIndex={-1}>
-        {produit.nom} <DemoBadge />
-      </h1>
+      <h1 tabIndex={-1}>{produit.nom}</h1>
       <img
         src={produit.photo}
         alt={texteAlternatif(produit)}
@@ -50,28 +48,24 @@ export function ProductSheet({ produit, onNaviguer }: ProductSheetProps) {
         decoding="async"
         style={{ width: "100%", maxWidth: "var(--content-max)", height: "auto" }}
       />
-      <p>
-        Catégorie démo : {produit.categorie}. Modèle démo générique, sans marque
-        réelle.
-      </p>
+      <p>Catégorie : {produit.categorie}.</p>
       <p>{produit.description}</p>
       <PrixDemo prixDemo={produit.prixDemo} />
+      <p>Prix affichés en F CFA, à titre indicatif.</p>
       <p>
-        Prix démo — boutique fictive : la valeur ci-dessus est indicative et ne
-        correspond à aucun tarif réel.
-      </p>
-      <p>
-        <button type="button" className="btn-primary" onClick={ajouterAuPanier}>
-          Ajouter au panier simulé
+        <button
+          type="button"
+          className={`btn-primary${ajoute ? " is-added" : ""}`}
+          onClick={ajouterAuPanier}
+        >
+          Ajouter au panier
         </button>{" "}
         <a href="#panier" className="btn-ghost" onClick={voirPanier}>
-          Voir le panier simulé
+          Voir le panier
         </a>
       </p>
       <p role="status" aria-live="polite">
-        {ajoute
-          ? `${produit.nom} ajouté au panier simulé. Aucune commande ne sera envoyée.`
-          : ""}
+        {ajoute ? `${produit.nom} ajouté au panier.` : ""}
       </p>
       <p>{creditPour(produit.creditKey)}</p>
     </article>

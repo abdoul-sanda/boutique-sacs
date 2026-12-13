@@ -29,50 +29,52 @@ export function Header({ vueCourante, onNaviguer }: HeaderProps) {
   }
 
   return (
-    <>
-      <div className="demo-banner">
-        <p>Site de démonstration : aucun achat réel n&apos;est possible sur cette page.</p>
-      </div>
-      <header className="site-header">
+    <header className="site-header">
+      <a
+        href="#accueil"
+        onClick={versVue("accueil")}
+        aria-label="boutique-sacs — retour à l'accueil"
+        aria-current={vueCourante === "accueil" ? "page" : undefined}
+      >
+        <img src={logoUrl} alt="" aria-hidden="true" width={196} height={64} />
+      </a>
+      <nav aria-label="Navigation principale">
         <a
           href="#accueil"
           onClick={versVue("accueil")}
-          aria-label="boutique-sacs — retour à l'accueil"
           aria-current={vueCourante === "accueil" ? "page" : undefined}
         >
-          <img src={logoUrl} alt="" aria-hidden="true" width={196} height={64} />
+          Accueil
         </a>
-        <nav aria-label="Navigation principale">
-          <a
-            href="#accueil"
-            onClick={versVue("accueil")}
-            aria-current={vueCourante === "accueil" ? "page" : undefined}
+        <a
+          href="#catalogue"
+          onClick={versVue("catalogue")}
+          aria-current={vueCourante === "catalogue" ? "page" : undefined}
+        >
+          Catalogue
+        </a>
+        <a
+          href="#apropos"
+          onClick={versVue("apropos")}
+          aria-current={vueCourante === "apropos" ? "page" : undefined}
+        >
+          À propos
+        </a>
+        <a
+          href="#panier"
+          onClick={versVue("panier")}
+          aria-current={vueCourante === "panier" ? "page" : undefined}
+        >
+          Panier (
+          <span
+            key={nombreArticles}
+            className={nombreArticles > 0 ? "cart-count is-pop" : "cart-count"}
           >
-            Accueil
-          </a>
-          <a
-            href="#catalogue"
-            onClick={versVue("catalogue")}
-            aria-current={vueCourante === "catalogue" ? "page" : undefined}
-          >
-            Catalogue
-          </a>
-          <a
-            href="#apropos"
-            onClick={versVue("apropos")}
-            aria-current={vueCourante === "apropos" ? "page" : undefined}
-          >
-            À propos
-          </a>
-          <a
-            href="#panier"
-            onClick={versVue("panier")}
-            aria-current={vueCourante === "panier" ? "page" : undefined}
-          >
-            Panier simulé ({nombreArticles})
-          </a>
-        </nav>
-      </header>
-    </>
+            {nombreArticles}
+          </span>
+          )
+        </a>
+      </nav>
+    </header>
   );
 }

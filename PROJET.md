@@ -169,6 +169,22 @@ déjà tranchée ci-dessous ne doit être reposée.
     dans `dist/index.html`, site ouvert dans le navigateur via Playwright
     sur l'aperçu local (HTTP 200). L'activation de Pages n'a pas été
     effectuée : publication externe, accord explicite requis (règle 9).
+21. Alignement du site sur la configuration courante de Mythos
+    (2026-12-13, à la demande) : le wording visible « démo, démonstration,
+    simulé » a été retiré du frontend (titres et metas, bandeau et badge
+    supprimés, prix affichés seuls, panier présenté normalement sans bouton
+    de commande, modèles renommés « Modèle 1 » à « Modèle 8 », alt neutres).
+    Les zones « À compléter » des pages légales sont conservées. Motion
+    design ajouté en CSS/React natif sans nouvelle dépendance, sur les
+    patterns Magic UI imposés par la configuration Mythos : entrées de vues
+    et du hero, révélation au scroll (`src/hooks/useReveal.ts`), survol des
+    cartes, retour visuel du compteur panier et de l'ajout, avec bloc
+    `prefers-reduced-motion` neutralisant les animations. Fonctionnement
+    inchangé : aucun achat réel, aucun paiement, aucun compte. Vérifié par
+    Mythos : build vert (32 modules), grep visible propre hors identifiants
+    internes et commentaires CSS, site rouvert dans le navigateur via
+    Playwright (titre « Boutique-sacs — Maroquinerie », HTTP 200 sur
+    l'aperçu local).
 
 ## Jalons
 
@@ -233,3 +249,8 @@ déjà tranchée ci-dessous ne doit être reposée.
   dans le navigateur via Playwright (titre « Boutique-sacs — Site
   vitrine de démonstration », contenu rendu complet). Activation
   Pages en attente d'accord explicite.
+- 2026-12-13 — Site réaligné sur la configuration Mythos (voir décision 21) :
+  wording démo retiré du visible, motion design ajouté, build vert revérifié
+  et site rouvert dans le navigateur via Playwright. Lot committé et poussé
+  sans le commit workflow local (scope `workflow` toujours en attente côté
+  GitHub, décision 20).
