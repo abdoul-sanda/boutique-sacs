@@ -95,7 +95,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-1",
     nom: "Modèle 1",
     categorie: "Porté main",
-    photo: "/photos/produit-01.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-01.jpg`,
     creditKey: "produit-01",
     description:
       "Sac porté main, lignes simples et finitions sobres.",
@@ -107,7 +107,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-2",
     nom: "Modèle 2",
     categorie: "Porté épaule",
-    photo: "/photos/produit-02.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-02.jpg`,
     creditKey: "produit-02",
     description:
       "Sac porté épaule au format épuré.",
@@ -119,7 +119,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-3",
     nom: "Modèle 3",
     categorie: "Pochette",
-    photo: "/photos/produit-03.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-03.jpg`,
     creditKey: "produit-03",
     description:
       "Pochette au format compact.",
@@ -131,7 +131,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-4",
     nom: "Modèle 4",
     categorie: "Porté main",
-    photo: "/photos/produit-04.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-04.jpg`,
     creditKey: "produit-04",
     description:
       "Sac porté main aux volumes généreux.",
@@ -143,7 +143,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-5",
     nom: "Modèle 5",
     categorie: "Porté épaule",
-    photo: "/photos/produit-05.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-05.jpg`,
     creditKey: "produit-05",
     description:
       "Sac porté épaule au style neutre.",
@@ -155,7 +155,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-6",
     nom: "Modèle 6",
     categorie: "Pochette",
-    photo: "/photos/produit-06.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-06.jpg`,
     creditKey: "produit-06",
     description:
       "Pochette aux anses fines.",
@@ -167,7 +167,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-7",
     nom: "Modèle 7",
     categorie: "Porté main",
-    photo: "/photos/produit-07.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-07.jpg`,
     creditKey: "produit-07",
     description:
       "Sac porté main en grand format.",
@@ -179,7 +179,7 @@ export const products: ProductDemo[] = [
     slug: "modele-demo-8",
     nom: "Modèle 8",
     categorie: "Porté épaule",
-    photo: "/photos/produit-08.jpg",
+    photo: `${import.meta.env.BASE_URL}photos/produit-08.jpg`,
     creditKey: "produit-08",
     description:
       "Sac porté épaule aux détails soignés.",

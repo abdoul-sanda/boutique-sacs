@@ -185,6 +185,20 @@ déjà tranchée ci-dessous ne doit être reposée.
     internes et commentaires CSS, site rouvert dans le navigateur via
     Playwright (titre « Boutique-sacs — Maroquinerie », HTTP 200 sur
     l'aperçu local).
+22. GitHub Pages activé, dépôt rendu public (2026-12-13, accords explicites
+    successifs) : le scope `workflow` a été ajouté à l'accès `gh` après
+    validation par l'utilisateur dans le navigateur, le commit du workflow
+    (`f1e6423`) a été poussé, le dépôt a été rendu public (Pages gratuit
+    l'exige : refus initial en privé, HTTP 422 « plan does not support
+    GitHub Pages »), Pages activé en source GitHub Actions et workflow
+    `49086416825` terminé en succès (build, artefact `dist/`, déploiement).
+    Site public vérifié : https://abdoul-sanda.github.io/boutique-sacs/
+    → HTTP 200, titre « Boutique-sacs — Maroquinerie », rendu confirmé dans
+    le navigateur via Playwright. Défaut détecté à cette occasion : les
+    chemins photos absolus (`/photos/...`) donnent des 404 sous le
+    sous-chemin Pages ; correction confiée à `developpement/frontend-web`
+    (lot en cours à la consignation), redéploiement à relancer après
+    vérification disque.
 
 ## Jalons
 
@@ -254,3 +268,7 @@ déjà tranchée ci-dessous ne doit être reposée.
   et site rouvert dans le navigateur via Playwright. Lot committé et poussé
   sans le commit workflow local (scope `workflow` toujours en attente côté
   GitHub, décision 20).
+- 2026-12-13 — GitHub Pages en ligne (voir décision 22) : dépôt public,
+  Pages activé, workflow `49086416825` en succès, site vérifié en HTTP 200
+  sur l'adresse publique et dans le navigateur. Correction des chemins
+  photos sous sous-chemin en cours chez `developpement`.

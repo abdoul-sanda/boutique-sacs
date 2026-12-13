@@ -117,7 +117,7 @@ function Accueil({ onNaviguer, onOuvrir }: AccueilProps) {
         fiches détaillées et un panier pour composer votre sélection.
       </p>
       <img
-        src="/photos/hero-boutique.jpg"
+        src={`${import.meta.env.BASE_URL}photos/hero-boutique.jpg`}
         alt="Sac porté main posé sur une table claire"
         width={2400}
         height={1800}

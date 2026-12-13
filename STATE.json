@@ -5,7 +5,7 @@
   "jurisdiction": "Sénégal",
   "legal_gate_level": 0,
   "current_order": 6,
-  "status": "completed",
+  "status": "in_progress",
   "file_ownership": {
     "PROJET.md": "mythos",
     "STATE.json": "mythos",
@@ -25,7 +25,7 @@
     "docs/github-pages.md": "devops-infra"
   },
   "checklist_17": {
-    "1": {"status": "na", "proof": "MVP : aucun déploiement production (aperçu local seul)", "na_reason": "mode MVP, socle limité aux items 15 et 17"},
+    "1": {"status": "pass", "proof": "GitHub Pages (HTTPS fourni par GitHub) : https://abdoul-sanda.github.io/boutique-sacs/ → HTTP 200 vérifié le 2026-12-13, workflow 49086416825 success"},
     "2": {"status": "pass", "proof": "Livrables-Démos/proofs-securite.txt contrôles C1 et C4 PASS (aucun motif de clé dans src/, index.html, package.json, dist/)"},
     "3": {"status": "na", "proof": "MVP niveau juridique 0, aucun document rédigé (zones « À compléter » dans le site)", "na_reason": "mode MVP"},
     "4": {"status": "na", "proof": "MVP : aucune base ni fichier distant à sauvegarder", "na_reason": "mode MVP, site statique local"},
@@ -43,7 +43,5 @@
     "16": {"status": "na", "proof": "MVP : aucun serveur dédié ni SSH exposé", "na_reason": "mode MVP"},
     "17": {"status": "pass", "proof": "Livrables-Démos/proofs-securite.txt contrôle C4 confirmé (devsecops via lead) : aucune credential réelle dans dist/, index.html, package*.json, STATE.json, .gitignore"}
   },
-  "pending_approvals": [
-    "Activation GitHub Pages du dépôt abdoul-sanda/boutique-sacs : lot prêt (workflow + base ./), publication externe en attente d'accord explicite de l'utilisateur (règle 9) ; procédure un-clic dans docs/github-pages.md"
-  ]
+  "pending_approvals": []
 }
