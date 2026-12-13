@@ -4,8 +4,8 @@
   "mode": "MVP",
   "jurisdiction": "Sénégal",
   "legal_gate_level": 0,
-  "current_order": 4,
-  "status": "in_progress",
+  "current_order": 6,
+  "status": "completed",
   "file_ownership": {
     "PROJET.md": "mythos",
     "STATE.json": "mythos",
@@ -18,7 +18,8 @@
     "Livrables-Démos/proofs-contenu.txt": "qualite-securite",
     "Livrables-Démos/verification-mvp.md": "qualite-securite",
     "Livrables-Démos/README-livrable.md": "qualite-securite",
-    "Livrables-Démos/captures/": "qualite-securite/qa-automation"
+    "Livrables-Démos/captures/": "qualite-securite/qa-automation",
+    "Livrables-Démos/*.mp4": "architecture-design/video-preview"
   },
   "checklist_17": {
     "1": {"status": "na", "proof": "MVP : aucun déploiement production (aperçu local seul)", "na_reason": "mode MVP, socle limité aux items 15 et 17"},

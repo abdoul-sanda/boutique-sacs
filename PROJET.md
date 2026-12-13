@@ -190,5 +190,18 @@ déjà tranchée ci-dessous ne doit être reposée.
 - 2026-12-12 — Tâche 7 terminée : `Livrables-Démos/` complet sur disque
   (`proofs-securite.txt`, `proofs-contenu.txt`, `verification-mvp.md`,
   `README-livrable.md`, 12 captures PNG), vérifié par Mythos
-  (voir décision 18). Ordre 6 (vidéos via `architecture-design/video-preview`,
-  cible visuelle réelle disponible) : lot suivant.
+  (voir décision 18).
+- 2026-12-13 — Ordre 6 terminé : 3 vidéos produites par
+  `architecture-design/video-preview` (skill `brag-slim`) dans
+  `Livrables-Démos/`, tailles vérifiées sur disque par Mythos :
+  `brag-cinema-1920x1080.mp4` (3 260 768 octets, 20,00 s, 600 frames),
+  `brag-social-vertical-1080x1920.mp4` (1 405 435 octets, 20,00 s),
+  `brag-highlights-square-1080x1080.mp4` (1 299 737 octets, 20,00 s).
+  Rendu réel à partir des CSS, du logo et des photos du projet, sur la cible
+  locale vérifiée (127.0.0.1:4173, HTTP 200) ; chaque MP4 a été re-décodé et
+  comparé aux frames source par l'agent. Écart consigné : le rendu passe par
+  des pages miroir alimentées par les assets réels plutôt que par l'animation
+  directe du markup servi ; les artefacts annexes (plans, posters, audio,
+  scripts) sont restés dans le dossier temporaire hors projet, conformément
+  au scope. Aucune publication effectuée. Mode MVP livré ; tout passage en
+  production exigerait un basculement STANDARD avec accord humain.
